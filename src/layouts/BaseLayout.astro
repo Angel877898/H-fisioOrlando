@@ -1,0 +1,96 @@
+---
+import "../styles/global.css";
+import { site } from "../config/site";
+import { themeVars } from "../config/theme";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = site.meta.title, description = site.meta.description } =
+  Astro.props;
+
+// URLs absolutas para SEO (usa el dominio definido en astro.config.mjs).
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = site.meta.ogImage
+  ? new URL(site.meta.ogImage, Astro.site).href
+  : undefined;
+const keywords = site.meta.keywords?.join(", ");
+
+// Datos estructurados (schema.org) para fisioterapia / negocio médico.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  name: site.brand.name,
+  description,
+  url: Astro.site?.href,
+  ...(ogImage && { image: ogImage }),
+  ...(site.brand.logo && { logo: new URL(site.brand.logo, Astro.site).href }),
+  ...(site.contact.phone && { telephone: site.contact.phone }),
+  medicalSpecialty: "Physiotherapy",
+  areaServed: "MX",
+  availableService: (site.programs?.items ?? []).map((p) => ({
+    "@type": "MedicalTherapy",
+    name: p.title,
+  })),
+  ...(site.social?.length && { sameAs: site.social.map((s) => s.href) }),
+};
+---
+
+<!doctype html>
+<html lang={site.meta.lang} style={themeVars()}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={site.meta.favicon} />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={site.brand.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta property="og:locale" content="es_MX" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <meta name="theme-color" content={site.theme.brand} />
+
+    <!-- Datos estructurados -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+
+    <!-- Reveal on scroll (respeta prefers-reduced-motion vía CSS) -->
+    <script>
+      const els = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window && els.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add("is-visible"));
+      }
+    </script>
+  </body>
+</html>

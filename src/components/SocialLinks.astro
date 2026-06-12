@@ -1,0 +1,39 @@
+---
+import { site } from "../config/site";
+import Icon from "./ui/Icon.astro";
+
+const section = site.socialLinks;
+const links = [
+  { icon: "Instagram", label: "Instagram", href: section?.instagram?.trim() ?? "" },
+  { icon: "TikTok", label: "TikTok", href: section?.tiktok?.trim() ?? "" },
+  { icon: "Youtube", label: "YouTube", href: section?.youtube?.trim() ?? "" },
+].filter((item) => item.href.length > 0);
+---
+
+{
+  links.length > 0 && (
+    <section id="redes" class="py-12 md:py-16">
+      <div class="container-x">
+        <div class="reveal">
+          <div class="text-center">
+            <span class="eyebrow">MIS REDES SOCIALES</span>
+          </div>
+         
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            {links.map((item) => (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={item.label}
+                class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-brand ring-1 ring-brand/20 transition-transform duration-200 hover:-translate-y-0.5 hover:bg-brand hover:text-white"
+              >
+                <Icon name={item.icon} class="h-6 w-6" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

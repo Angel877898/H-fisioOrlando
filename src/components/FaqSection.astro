@@ -1,0 +1,25 @@
+---
+import { site } from "../config/site";
+import { resolveHref } from "../config/theme";
+import Faq from "./Faq.tsx";
+
+const f = site.faq;
+const sideCard = {
+  title: f.sideCard.title,
+  text: f.sideCard.text,
+  ctaLabel: f.sideCard.cta.label,
+  ctaHref: resolveHref(f.sideCard.cta.href),
+};
+---
+
+<section id="preguntas" class="py-16 md:py-24">
+  <div class="container-x reveal">
+    <Faq
+      client:visible
+      title={f.title}
+      accent={f.titleAccent}
+      items={f.items}
+      sideCard={sideCard}
+    />
+  </div>
+</section>

@@ -1,0 +1,84 @@
+---
+import { site } from "../config/site";
+import { whatsappUrl } from "../config/theme";
+import Icon from "./ui/Icon.astro";
+
+const f = site.footer;
+const year = new Date().getFullYear();
+const copyright = f.copyright.replace("{year}", String(year));
+---
+
+<footer class="bg-ink text-white/70">
+  <div class="container-x py-14">
+    <div class="grid gap-10 md:grid-cols-3">
+      <!-- Marca + credenciales -->
+      <div>
+        <p class="text-base font-extrabold uppercase tracking-wide text-white">
+          {site.brand.name} <span class="text-brand">{site.brand.tagline.split("·").pop()?.trim()}</span>
+        </p>
+        <p class="mt-4 text-sm leading-relaxed">{f.blurb}</p>
+        <div class="mt-5 space-y-1 text-xs text-white/55">
+          {f.credentialLines.map((line) => <p>{line}</p>)}
+        </div>
+      </div>
+
+      <!-- Enlaces -->
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-white">{f.linksTitle}</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          {
+            f.links.map((link) => (
+              <li>
+                <a href={link.href} class="transition-colors hover:text-brand">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Contacto -->
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-white">{f.contactTitle}</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>Tel. {site.contact.phone}</li>
+          <li>
+            <a href={whatsappUrl()} class="transition-colors hover:text-brand">
+              WhatsApp {site.contact.phone}
+            </a>
+          </li>
+          {site.contact.email && <li>{site.contact.email}</li>}
+          <li class="pt-2 text-white/55">{site.location.addressShort}</li>
+        </ul>
+
+        {
+          site.social && site.social.length > 0 && (
+            <div class="mt-5 flex gap-3">
+              {site.social.map((s) => (
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  class="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-brand hover:text-white"
+                >
+                  <Icon name={s.icon} class="h-5 w-5" />
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <hr class="my-9 border-white/10" />
+
+    <div>
+      <p class="text-sm font-bold text-white">{f.complianceTitle}</p>
+      <p class="mt-2 text-xs leading-relaxed text-white/55">{f.compliance}</p>
+    </div>
+
+    <p class="mt-8 text-xs text-white/45">{copyright}</p>
+  </div>
+</footer>

@@ -1,0 +1,43 @@
+---
+import { site } from "../config/site";
+const a = site.about;
+---
+
+<section id="sobre-mi" class="py-16 md:py-24">
+  <div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <div class="reveal order-2 lg:order-1">
+      <div class="relative mx-auto max-w-md lg:max-w-none">
+        <div class="overflow-hidden rounded-4xl shadow-soft ring-1 ring-ink/5">
+          <img
+            src={site.brand.aboutImage}
+            alt={`Retrato de ${a.signatureName}`}
+            class="aspect-[4/5] w-full object-cover"
+            width="640"
+            height="800"
+            loading="lazy"
+          />
+        </div>
+        <span
+          class="absolute -right-3 -top-3 -z-10 h-24 w-24 rounded-2xl bg-brand/15"
+          aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="reveal order-1 lg:order-2">
+      <span class="eyebrow">{a.eyebrow}</span>
+      <h2 class="mt-5 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+        {a.title}{" "}
+        <span class="accent text-brandDark">{a.titleAccent}</span>
+      </h2>
+
+      <div class="mt-6 space-y-4 text-base leading-relaxed text-muted">
+        {a.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+
+      <div class="mt-8 border-l-2 border-brand pl-4">
+        <p class="font-bold text-ink">{a.signatureName}</p>
+        <p class="text-sm text-muted">{a.signatureMeta}</p>
+      </div>
+    </div>
+  </div>
+</section>

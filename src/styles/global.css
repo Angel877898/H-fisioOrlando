@@ -1,0 +1,177 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500;1,9..144,600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    font-feature-settings: "kern";
+  }
+
+  /* Ancla los enlaces internos por debajo del navbar fijo */
+  :target {
+    scroll-margin-top: 6rem;
+  }
+
+  /* Foco visible y accesible en todo el sitio */
+  :focus-visible {
+    outline: 2px solid rgb(var(--brand));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgb(var(--brand) / 0.18);
+  }
+}
+
+@layer components {
+  /* Pastilla / eyebrow con punto, reutilizable */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-brand/10 px-4 py-1.5
+           text-xs font-bold uppercase tracking-wider text-brandDark;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-1.5 w-1.5 rounded-full bg-brand;
+  }
+
+  /* Botón primario (naranja) */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand
+           px-6 py-3.5 text-sm font-bold text-white shadow-soft
+           transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-card;
+  }
+
+  /* Botón secundario (oscuro / borde) */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink
+           px-6 py-3.5 text-sm font-bold text-white
+           transition-transform duration-200 hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink/15
+           bg-surface px-6 py-3.5 text-sm font-bold text-ink
+           transition-colors duration-200 hover:border-brand hover:text-brand;
+  }
+
+  /* Tarjeta base */
+  .card {
+    @apply rounded-4xl bg-surface shadow-card;
+  }
+
+  /* Contenedor de sección */
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Palabra de acento en serif cursiva */
+  .accent {
+    @apply font-serif italic font-normal;
+  }
+}
+
+/* Animación de entrada al hacer scroll */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── Animaciones minimalistas ──────────────────────────────── */
+
+  /* Flotar suave (tarjetas sobre la foto del hero) */
+  @keyframes floaty {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-9px);
+    }
+  }
+  .animate-float {
+    animation: floaty 5s ease-in-out infinite;
+  }
+  .animate-float-slow {
+    animation: floaty 7s ease-in-out infinite;
+  }
+
+  /* Blob decorativo que respira detrás de la foto */
+  @keyframes blob {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(12px, -14px) scale(1.06);
+    }
+  }
+  .animate-blob {
+    animation: blob 9s ease-in-out infinite;
+  }
+
+  /* Anillo que late en el botón de play */
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.7;
+    }
+    70%,
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+  .animate-pulse-ring {
+    animation: pulse-ring 2.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  }
+
+  /* Levantar tarjeta al pasar el cursor (sutil y profesional) */
+  .lift {
+    @apply transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-soft;
+  }
+
+  /* Aparición del modal de video */
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .animate-modal-in {
+    animation: modal-in 0.25s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

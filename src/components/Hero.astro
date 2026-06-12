@@ -1,0 +1,129 @@
+---
+import { site } from "../config/site";
+import { resolveHref } from "../config/theme";
+import Icon from "./ui/Icon.astro";
+
+const h = site.hero;
+// Convierte **texto** en <strong> (config es contenido propio y confiable)
+const introHtml = h.intro.replace(
+  /\*\*(.+?)\*\*/g,
+  '<strong class="font-bold text-ink">$1</strong>'
+);
+---
+
+<section id="inicio" class="relative overflow-hidden">
+  <div class="container-x grid items-center gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-10">
+    <!-- Columna texto -->
+    <div class="reveal">
+      <span class="eyebrow">{h.eyebrow}</span>
+
+      <h1 class="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
+        {h.titleLine1}{" "}
+        <span class="accent text-brandDark">{h.titleAccent}</span>
+      </h1>
+
+      <p class="mt-6 max-w-lg text-lg leading-relaxed text-muted" set:html={introHtml} />
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={resolveHref(h.primaryCta.href)} class="btn-primary">
+          <Icon name="Phone" class="h-4 w-4" />
+          {h.primaryCta.label}
+        </a>
+        {
+          h.secondaryCta && (
+            <a href={resolveHref(h.secondaryCta.href)} class="btn-secondary">
+              {h.secondaryCta.label}
+              <Icon name="ArrowRight" class="h-4 w-4" />
+            </a>
+          )
+        }
+      </div>
+
+      <hr class="my-8 border-ink/10" />
+
+      <ul class="grid gap-y-3 gap-x-6 sm:grid-cols-2">
+        {
+          h.bullets.map((b) => (
+            <li class="flex items-center gap-2.5 text-sm font-medium text-ink/80">
+              <Icon name={b.icon} class="h-5 w-5 shrink-0 text-brand" />
+              {b.label}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Columna imagen + tarjetas flotantes -->
+    <div class="reveal relative">
+      <div class="relative mx-auto max-w-md lg:max-w-none">
+        <!-- Blob decorativo que respira detrás de la foto -->
+        <span
+          class="animate-blob pointer-events-none absolute -right-6 -top-6 -z-10 h-48 w-48 rounded-full bg-brand/25 blur-3xl"
+          aria-hidden="true"></span>
+        <span
+          class="animate-blob pointer-events-none absolute -bottom-8 -left-6 -z-10 h-40 w-40 rounded-full bg-brandDark/20 blur-3xl"
+          style="animation-delay: -4s"
+          aria-hidden="true"></span>
+
+        <div class="overflow-hidden rounded-4xl shadow-soft ring-1 ring-ink/5">
+          <img
+            src={site.brand.heroImage}
+            alt={`Foto de ${site.brand.name}`}
+            class="aspect-[4/5] w-full object-cover"
+            width="640"
+            height="800"
+            loading="eager"
+          />
+        </div>
+
+        {
+          h.floatingBadgeTop && (
+            <div class="animate-float absolute left-3 top-6 flex items-center gap-3 rounded-2xl bg-surface/95 px-4 py-3 shadow-card backdrop-blur sm:left-6">
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-brand/15 text-brand">
+                <Icon name="User" class="h-5 w-5" />
+              </span>
+              <span class="leading-tight">
+                <span class="block text-base font-extrabold text-ink">
+                  {h.floatingBadgeTop.title}
+                </span>
+                <span class="block text-xs text-muted">{h.floatingBadgeTop.subtitle}</span>
+              </span>
+            </div>
+          )
+        }
+
+        {
+          h.floatingBadgeBottom && (
+            <div class="animate-float-slow absolute -bottom-4 right-3 flex items-center gap-3 rounded-2xl bg-surface/95 px-4 py-3 shadow-card backdrop-blur sm:right-6">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-ink/5 text-brand">
+                <Icon name="BadgeCheck" class="h-5 w-5" />
+              </span>
+              <span class="leading-tight">
+                <span class="block text-sm font-extrabold text-ink">
+                  {h.floatingBadgeBottom.title}
+                </span>
+                <span class="block text-xs text-muted">
+                  {h.floatingBadgeBottom.subtitle}
+                </span>
+              </span>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Tira de condiciones -->
+  <div class="border-y border-brand/15 bg-brand/[0.06]">
+    <div class="container-x flex flex-wrap items-center justify-center gap-x-8 gap-y-2 py-4 text-sm font-semibold text-ink/80">
+      {
+        site.conditions.map((c) => (
+          <span class="flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-brand" />
+            {c}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>

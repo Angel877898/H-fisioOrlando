@@ -1,0 +1,28 @@
+# build
+dist/
+.output/
+.vercel/
+.netlify/
+
+# deps
+node_modules/
+
+# astro
+.astro/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env
+.env
+.env.production
+.env.local
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

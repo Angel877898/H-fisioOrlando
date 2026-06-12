@@ -1,0 +1,221 @@
+---
+import { site } from "../config/site";
+import { resolveHref } from "../config/theme";
+import Icon from "./ui/Icon.astro";
+import SectionHeading from "./ui/SectionHeading.astro";
+import type { ProgramVideo } from "../config/types";
+
+const p = site.programs;
+
+/** Miniatura: YouTube se autogenera; TikTok usa la propia o un placeholder. */
+function thumbOf(v: ProgramVideo): string | null {
+  if (v.thumbnail) return v.thumbnail;
+  if (v.platform === "youtube") return `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+  return null;
+}
+---
+
+{
+  p && (
+    <section id="programas" class="bg-cream py-16 md:py-24">
+      <div class="container-x">
+        <SectionHeading
+          eyebrow={p.eyebrow}
+          title={p.title}
+          accent={p.titleAccent}
+          subtitle={p.subtitle}
+        />
+
+        <div class="mt-14 grid gap-7 lg:grid-cols-2">
+          {p.items.map((prog) => {
+            const isSingleVideo = prog.videos.length === 1;
+            return (
+            <article class="reveal card lift flex flex-col overflow-hidden p-6 ring-1 ring-ink/5 sm:p-7">
+              <div class="flex items-start gap-4">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand/12 text-brand">
+                  <Icon name={prog.icon ?? "PlayCircle"} class="h-6 w-6" />
+                </span>
+                <div>
+                  {prog.badge && (
+                    <span class="text-xs font-bold uppercase tracking-wider text-brandDark">
+                      {prog.badge}
+                    </span>
+                  )}
+                  <h3 class="text-lg font-extrabold leading-snug text-ink">
+                    {prog.title}
+                  </h3>
+                  <p class="mt-1 text-sm leading-relaxed text-muted">
+                    {prog.description}
+                  </p>
+                </div>
+              </div>
+
+              <ul
+                class:list={[
+                  "mt-6 grid gap-3",
+                  isSingleVideo ? "grid-cols-1" : "grid-cols-2 sm:grid-cols-3",
+                ]}
+              >
+                {prog.videos.map((v) => {
+                  const thumb = thumbOf(v);
+                  const mediaAspect =
+                    v.platform === "youtube" ? "aspect-video" : "aspect-[9/12]";
+                  return (
+                    <li>
+                      <button
+                        type="button"
+                        class="js-video group block w-full text-left"
+                        data-platform={v.platform}
+                        data-id={v.id}
+                        data-title={v.title}
+                        aria-label={`Ver video: ${v.title}`}
+                      >
+                        <span
+                          class:list={[
+                            "relative block overflow-hidden rounded-2xl bg-ink/90 ring-1 ring-ink/10",
+                            mediaAspect,
+                          ]}
+                        >
+                          {thumb ? (
+                            <img
+                              src={thumb}
+                              alt={v.title}
+                              loading="lazy"
+                              class="h-full w-full object-cover opacity-90 transition duration-300 group-hover:scale-105 group-hover:opacity-100"
+                            />
+                          ) : (
+                            <span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-ink to-brandDark text-white/70">
+                              <Icon name="Music2" class="h-8 w-8" />
+                            </span>
+                          )}
+
+                          <span class="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
+
+                          {/* Botón play con anillo que late */}
+                          <span class="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center">
+                            <span class="absolute inset-0 rounded-full bg-white/80 animate-pulse-ring" />
+                            <span class="relative flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand shadow-card transition group-hover:scale-110">
+                              <Icon name="Play" class="ml-0.5 h-5 w-5" />
+                            </span>
+                          </span>
+
+                          {/* Etiqueta de plataforma */}
+                          <span class="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/55 px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wide text-white backdrop-blur">
+                            <Icon
+                              name={v.platform === "youtube" ? "Youtube" : "Music2"}
+                              class="h-3 w-3"
+                            />
+                            {v.platform === "youtube" ? "YouTube" : "TikTok"}
+                          </span>
+                        </span>
+                        <span class="mt-2 block text-xs font-semibold leading-snug text-ink/80">
+                          {v.title}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </article>
+            );
+          })}
+        </div>
+
+        {p.note && (
+          <p class="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-muted">
+            {p.note}
+          </p>
+        )}
+
+        {p.cta && (
+          <div class="mt-8 text-center">
+            <a href={resolveHref(p.cta.href)} class="btn-secondary">
+              {p.cta.label}
+              <Icon name="ArrowRight" class="h-4 w-4" />
+            </a>
+          </div>
+        )}
+      </div>
+
+      {/* ── Modal de video (compartido) ───────────────────────── */}
+      <div
+        id="video-modal"
+        class="fixed inset-0 z-[60] hidden items-center justify-center bg-ink/80 p-4 backdrop-blur-sm"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Reproductor de video"
+      >
+        <div id="video-modal-box" class="animate-modal-in relative w-full max-w-3xl">
+          <button
+            id="video-close"
+            type="button"
+            class="absolute -top-11 right-0 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-4 py-2 text-sm font-bold text-ink shadow-card transition hover:bg-white"
+            aria-label="Cerrar video"
+          >
+            <Icon name="X" class="h-4 w-4" />
+            Cerrar
+          </button>
+          <div
+            id="video-frame"
+            class="mx-auto aspect-video w-full overflow-hidden rounded-2xl bg-black shadow-soft"
+          >
+            {/* El iframe se inyecta por JS */}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  const modal = document.getElementById("video-modal");
+  const frame = document.getElementById("video-frame");
+  const closeBtn = document.getElementById("video-close");
+
+  function buildIframe(platform: string, id: string, title: string): string {
+    const src =
+      platform === "youtube"
+        ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
+        : `https://www.tiktok.com/player/v1/${id}?autoplay=1`;
+    return `<iframe src="${src}" title="${title}" class="h-full w-full" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  }
+
+  function openModal(platform: string, id: string, title: string) {
+    if (!modal || !frame) return;
+    // TikTok es vertical → 9:16; YouTube → 16:9.
+    frame.classList.toggle("aspect-video", platform !== "tiktok");
+    frame.classList.toggle("aspect-[9/16]", platform === "tiktok");
+    frame.classList.toggle("max-w-sm", platform === "tiktok");
+    frame.classList.toggle("mx-auto", true);
+    frame.innerHTML = buildIframe(platform, id, title);
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    if (!modal || !frame) return;
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    frame.innerHTML = ""; // detiene la reproducción
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll<HTMLButtonElement>(".js-video").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openModal(
+        btn.dataset.platform || "youtube",
+        btn.dataset.id || "",
+        btn.dataset.title || ""
+      );
+    });
+  });
+
+  closeBtn?.addEventListener("click", closeModal);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+</script>

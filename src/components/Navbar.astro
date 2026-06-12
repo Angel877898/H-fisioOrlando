@@ -1,0 +1,99 @@
+---
+import { site } from "../config/site";
+import { resolveHref, whatsappUrl } from "../config/theme";
+import Icon from "./ui/Icon.astro";
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-ink/5 bg-cream/80 backdrop-blur-md"
+>
+  <nav class="container-x flex h-20 items-center justify-between gap-4">
+    <!-- Logo + nombre -->
+    <a href="#inicio" class="flex items-center gap-3">
+      <img
+        src={site.brand.logo}
+        alt={`Logo de ${site.brand.name}`}
+        class="h-10 w-10 rounded-lg object-cover"
+        width="40"
+        height="40"
+      />
+      <span class="leading-tight">
+        <span class="block text-base font-extrabold text-ink">{site.brand.name}</span>
+        <span class="block text-[0.65rem] font-semibold uppercase tracking-wider text-muted">
+          {site.brand.tagline}
+        </span>
+      </span>
+    </a>
+
+    <!-- Enlaces desktop -->
+    <ul class="hidden items-center gap-8 lg:flex">
+      {
+        site.nav.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="text-sm font-semibold text-ink/80 transition-colors hover:text-brand"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <a href={resolveHref(site.navCta.href)} class="btn-primary hidden sm:inline-flex">
+        {site.navCta.label}
+      </a>
+      <!-- Botón menú móvil -->
+      <button
+        id="menu-toggle"
+        class="rounded-lg p-2 text-ink lg:hidden"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Icon name="Menu" class="h-6 w-6" />
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menú móvil -->
+  <div id="mobile-menu" class="hidden border-t border-ink/5 bg-cream lg:hidden">
+    <ul class="container-x flex flex-col gap-1 py-4">
+      {
+        site.nav.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="mobile-link block rounded-lg px-3 py-2.5 text-base font-semibold text-ink/80 hover:bg-brand/10 hover:text-brand"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-2">
+        <a href={whatsappUrl()} class="btn-primary w-full">{site.navCta.label}</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  if (toggle && menu) {
+    const close = () => {
+      menu.classList.add("hidden");
+      toggle.setAttribute("aria-expanded", "false");
+    };
+    toggle.addEventListener("click", () => {
+      const open = menu.classList.toggle("hidden");
+      toggle.setAttribute("aria-expanded", String(!open));
+    });
+    menu.querySelectorAll(".mobile-link").forEach((l) =>
+      l.addEventListener("click", close)
+    );
+  }
+</script>
