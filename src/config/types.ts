@@ -274,6 +274,12 @@ export interface SiteConfig {
     /** Enlace "Cómo llegar" (Google Maps) */
     directionsUrl: string;
     addressShort: string;
+    /** Ciudad para SEO local / datos estructurados (ej. "San Luis Potosí") */
+    city?: string;
+    /** Estado o región (ej. "San Luis Potosí") */
+    region?: string;
+    /** País ISO (ej. "MX") */
+    country?: string;
   };
 
   // --- Sección de redes sociales (opcional) ---

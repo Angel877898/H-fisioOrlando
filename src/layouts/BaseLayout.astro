@@ -28,7 +28,15 @@ const jsonLd = {
   ...(site.brand.logo && { logo: new URL(site.brand.logo, Astro.site).href }),
   ...(site.contact.phone && { telephone: site.contact.phone }),
   medicalSpecialty: "Physiotherapy",
-  areaServed: "MX",
+  areaServed: site.location.city ?? site.location.country ?? "MX",
+  ...(site.location.city && {
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: site.location.city,
+      ...(site.location.region && { addressRegion: site.location.region }),
+      addressCountry: site.location.country ?? "MX",
+    },
+  }),
   availableService: (site.programs?.items ?? []).map((p) => ({
     "@type": "MedicalTherapy",
     name: p.title,

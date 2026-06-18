@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elfisioorlando.com/sitemap-index.xml

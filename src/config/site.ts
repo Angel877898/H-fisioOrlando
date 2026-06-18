@@ -26,9 +26,9 @@ export const site: SiteConfig = {
   meta: {
     lang: "es",
     title:
-      "Fisio Orlando · Fisioterapia online y programas guiados | Esguince, Rodilla y Espalda",
+      "El Fisio Orlando | Fisioterapeuta en San Luis Potosí",
     description:
-      "Recupera tu lesión con un plan claro paso a paso. Programas guiados en video y fisioterapia online para esguince, rodilla y espalda. Agenda tu valoración con el Fisio Orlando.",
+      "El Fisio Orlando, fisioterapeuta en San Luis Potosí. Fisioterapia online y programas guiados paso a paso para esguince, rodilla y espalda. Agenda tu valoración.",
     favicon: "/img/image1.svg",
     // og:image para compartir en redes. Usa una imagen 1200x630 en /public.
     ogImage: "/img/fisioOrlandoImage1.jpeg",
@@ -90,11 +90,11 @@ export const site: SiteConfig = {
 
   // ── HERO ─────────────────────────────────────────────────────
   hero: {
-    eyebrow: "FISIOTERAPIA · PROGRAMAS GUIADOS",
-    titleLine1: "Recupera tu lesión con un",
-    titleAccent: "plan claro paso a paso",
+    eyebrow: "FISIOTERAPIA EN SAN LUIS POTOSÍ · ONLINE",
+    titleLine1: "El Fisio Orlando,",
+    titleAccent: "fisioterapeuta",
     intro:
-      "Soy el **Fisio Orlando**. Programas guiados y fisioterapia online para **esguince, rodilla y espalda**. Recupera movilidad, fuerza y estabilidad sin adivinar qué hacer con tu lesión.",
+      "**Fisioterapeuta en San Luis Potosí** y fisioterapia online para recuperación de lesiones. Programas guiados paso a paso para **esguince, rodilla y espalda**: recupera movilidad, fuerza y estabilidad sin adivinar qué hacer.",
     primaryCta: { label: "Ver programas", href: "#programas" },
     secondaryCta: { label: "Agendar valoración", href: "#agenda" },
     bullets: [
@@ -298,6 +298,9 @@ export const site: SiteConfig = {
     mapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12429.57224941316!2d-101.01267053084239!3d22.151357115326142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842a990397fb9c4f%3A0xe42920ed8f5fea20!2sOSTON%20Fisioterapia!5e0!3m2!1ses!2smx!4v1781236098510!5m2!1ses!2smx",
     directionsUrl: "https://maps.app.goo.gl/bZL1kLGkfBjkwR4Z9",
     addressShort: "Atención presencial en San Luis Potosí",
+    city: "San Luis Potosí",
+    region: "San Luis Potosí",
+    country: "MX",
   },
 
   socialLinks: {

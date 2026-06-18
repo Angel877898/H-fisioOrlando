@@ -2,16 +2,19 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import tailwind from "@astrojs/tailwind";
+import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  // Cambia esto por el dominio final de cada cliente (para SEO y sitemap).
-  site: "https://www.ejemplo.com",
+  // Dominio final del cliente (para SEO, URLs absolutas y sitemap).
+  site: "https://elfisioorlando.com",
   integrations: [
     react(),
     tailwind({
       // Aplicamos nuestros propios estilos base en global.css.
       applyBaseStyles: false,
     }),
+    // Genera sitemap-index.xml y sitemap-0.xml al hacer build.
+    sitemap(),
   ],
 });
