@@ -1,130 +1,66 @@
-# Plantilla web para profesionales de la salud · Astro + React + Tailwind
+# El Fisio Orlando — Physiotherapy Landing Page
 
-Plantilla **100% reutilizable** para crear sitios informativos de médicos/clínicas
-de forma rápida. Toda la información del cliente vive en **un solo archivo**.
+Landing page for a physiotherapist in San Luis Potosí, Mexico, offering in-person care, online consultations and guided recovery programs.
 
----
+**Live site:** [elfisioorlando.com](https://elfisioorlando.com)
 
-## 🚀 Crear un sitio nuevo en 4 pasos
+## Features
 
-1. **Copia la carpeta completa** del proyecto y renómbrala (ej. `dra-lopez-web`).
-2. **Edita `src/config/site.ts`** — ahí están todos los textos, colores, FAQ,
-   ubicación, contacto y datos profesionales. Es el único archivo que tocas.
-3. **Reemplaza las imágenes** en `public/img/`:
-   - `logo.svg` → logo del profesional
-   - `favicon.svg` → ícono de pestaña (puede ser el mismo logo)
-   - `hero.jpg` → foto principal (recomendado vertical ~640×800)
-   - `about.jpg` → foto de la sección "Sobre mí"
-4. Instala y arranca:
-   ```bash
-   npm install
-   npm run dev
-   ```
-   Abre http://localhost:4321
+- **Guided recovery programs** with embedded exercise videos
+- **WhatsApp booking** with a prefilled message, from every call to action and a floating button
+- **Patient screening section** that explains who the programs are and are not for
+- **FAQ accordion** built as a React island
+- **Location** section with an embedded Google Map
+- **SEO:** meta and Open Graph tags, canonical URL, schema.org `MedicalBusiness` data, sitemap and `robots.txt`
+- **Config-driven content**, so the same codebase can serve as a template for other health professionals
 
-Para publicar:
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | [Astro](https://astro.build) 4 (static output) |
+| Interactivity | React 18 |
+| Styling | Tailwind CSS 3 |
+| Language | TypeScript |
+
+## Getting started
+
+Requires Node.js 18.17 or later.
+
 ```bash
-npm run build      # genera el sitio estático en /dist
-npm run preview    # previsualiza el build
+npm install
+npm run dev      # http://localhost:4321
 ```
 
----
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the static site into `dist/` |
+| `npm run preview` | Preview the production build |
 
-## 🎨 Cambiar la paleta de marca
-
-En `src/config/site.ts`, dentro de `theme`, cambia los HEX:
-
-```ts
-theme: {
-  brand: "#EE7A2D",      // acento principal (botones, énfasis)
-  brandDark: "#8A5A2B",  // acento secundario / café
-  ink: "#1E2A44",        // texto oscuro / navy
-  muted: "#5B6473",      // texto secundario
-  cream: "#FBF3E7",      // fondo cálido
-  surface: "#FFFFFF",    // tarjetas
-}
-```
-
-Todo el sitio se re-pinta solo (se inyectan como variables CSS).
-
----
-
-## 📍 Cambiar el mapa
-
-1. Ve a Google Maps → busca la dirección.
-2. **Compartir → Insertar un mapa** → copia solo la URL del `src="..."`.
-3. Pégala en `location.mapEmbedUrl` dentro de `site.ts`.
-4. En `location.directionsUrl` pon el enlace normal de "Cómo llegar".
-
----
-
-## 💬 Botón "Agenda tu consulta"
-
-Cualquier botón cuyo `href` sea `"#agenda"` se convierte automáticamente en un
-enlace de **WhatsApp** con mensaje precargado. Configúralo en:
-
-```ts
-contact: {
-  whatsapp: "528681538573",            // país + número, sin signos
-  whatsappMessage: "Hola, quiero agendar una consulta.",
-  phone: "+52 868 153 8573",
-}
-```
-
----
-
-## 🧩 Estructura del proyecto
+## Project structure
 
 ```
 src/
+├── components/     # Page sections and UI primitives
 ├── config/
-│   ├── site.ts      ← ⭐ EDITA AQUÍ (datos del cliente)
-│   ├── types.ts        (tipos, no se edita)
-│   └── theme.ts        (colores → CSS + WhatsApp, no se edita)
-├── styles/global.css   (estilos base + utilidades)
-├── layouts/BaseLayout.astro
-├── components/
-│   ├── Navbar.astro
-│   ├── Hero.astro
-│   ├── About.astro       (Sobre mí)
-│   ├── Process.astro     (Proceso)
-│   ├── Faq.tsx           (acordeón en React)
-│   ├── FaqSection.astro
-│   ├── Location.astro    (Ubicación + mapa)
-│   ├── CtaBanner.astro
-│   ├── Practice.astro    (datos del consultorio)
-│   ├── Footer.astro
-│   ├── WhatsAppFloat.astro
-│   └── ui/ (Icon, SectionHeading)
-└── pages/index.astro     (ensambla las secciones)
+│   ├── site.ts     # All content, contact details and brand colors
+│   ├── theme.ts    # Colors to CSS variables, WhatsApp links
+│   └── types.ts    # Typed shape of the configuration
+├── layouts/        # Base HTML, SEO and structured data
+├── pages/          # index.astro assembles the sections
+└── styles/         # Global styles
+public/             # Images and robots.txt
 ```
 
-Para **agregar o quitar una sección**, edítala en `src/pages/index.astro`.
+## Customization
 
----
+Content lives in [`src/config/site.ts`](src/config/site.ts):
 
-## ✏️ Quitar o agregar secciones rápido
+- **Text and sections:** edit the corresponding object (`hero`, `programs`, `faq`, and so on).
+- **Brand colors:** change the hex values in `theme`.
+- **WhatsApp:** set `contact.whatsapp` (country code and number, digits only) and `contact.whatsappMessage`. Any link pointing to `#agenda` opens WhatsApp.
+- **Images:** add them to `public/img/` and update `brand`.
+- **Domain:** update `site` in `astro.config.mjs` and the sitemap URL in `public/robots.txt`.
 
-- **Quitar** la sección de consultorio: borra `<Practice />` de `index.astro`.
-- **Reordenar**: cambia el orden de los componentes en `index.astro`.
-- **Más FAQ / pasos / condiciones**: agrega elementos a los arreglos en `site.ts`.
-
----
-
-## 🌐 Dónde publicar (gratis o barato)
-
-El build es estático (`/dist`), funciona en cualquier hosting:
-**Netlify, Vercel, Cloudflare Pages** (arrastra `/dist` o conecta el repo).
-
----
-
-## ♿ Incluido de fábrica
-
-- Diseño responsivo (móvil y escritorio).
-- Foco visible por teclado y respeto a `prefers-reduced-motion`.
-- SEO básico (title, description, Open Graph, theme-color).
-- Botón flotante de WhatsApp.
-- Animaciones suaves al hacer scroll.
-
-> Recuerda: los datos médicos, cédulas y avisos sanitarios son responsabilidad
-> del profesional (ver cláusula NOVENA del contrato).
+To add, remove or reorder sections, edit [`src/pages/index.astro`](src/pages/index.astro).
